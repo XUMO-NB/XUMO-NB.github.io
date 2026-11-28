@@ -141,11 +141,47 @@ footer .warn{color:#b58b00;margin-top:6px}
 
 </div>
 
+<button id="l2d-toggle" hidden
+  style="position:fixed;left:14px;bottom:14px;z-index:9999;
+         background:var(--panel);border:1px solid var(--line);border-radius:8px;
+         color:var(--dim);font-size:12px;padding:7px 12px;cursor:pointer">
+  隐藏看板娘
+</button>
+
 <footer>
   © 2026 程敏浩（XUMO） · QQ 956833260
   <div class="warn">刷机有风险，请先备份分区。本站内容为个人经验分享，不承担操作后果。</div>
 </footer>
 
-<script src="https://fastly.jsdelivr.net/npm/live2d-widgets@1.0.0-rc.7/dist/autoload.js" async></script>
+<script>
+/* 看板娘：小尺寸、贴右下角、可一键隐藏；加载失败不影响页面 */
+(function(){
+  window.L2Dwidget = window.L2Dwidget || {};
+  var s = document.createElement('script');
+  s.src = 'https://fastly.jsdelivr.net/npm/live2d-widget@3.1.4/lib/L2Dwidget.min.js';
+  s.async = true;
+  s.onload = function(){
+    try{
+      window.L2Dwidget.init({
+        model:{ jsonPath:'https://fastly.jsdelivr.net/npm/live2d-widget-model-shizuku@1.0.5/assets/shizuku.model.json',
+                scale:1 },
+        display:{ position:'right', width:150, height:300, hOffset:0, vOffset:-10 },
+        mobile:{ show:false, scale:0.5 },
+        react:{ opacityDefault:0.75, opacityOnHover:0.95 },
+        dialog:{ enable:false }
+      });
+      var btn = document.getElementById('l2d-toggle');
+      if(btn){ btn.hidden = false; btn.onclick = function(){
+        var cv = document.getElementById('live2d-widget');
+        var off = cv && cv.style.display !== 'none';
+        if(cv) cv.style.display = off ? 'none' : 'block';
+        btn.textContent = off ? '显示看板娘' : '隐藏看板娘';
+      };}
+    }catch(e){}
+  };
+  s.onerror = function(){};
+  document.body.appendChild(s);
+})();
+</script>
 </body>
 </html>
