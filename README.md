@@ -16,4 +16,4 @@
 ## 相关项目
 
 - [XUMO TWRP Maker](https://github.com/XUMO-NB/XUMO-TWRP-Maker) — SL8541E 手表 TWRP 生成工具
-- [HSC M99 系统移植](https://github.com/XUMO-NB/HSC-M99-MIUIUI-System-Transplantation) — 华强北手表系统移植
+- [HSC 系统移植](https://github.com/XUMO-NB/HSC-M99-MIUIUI-System-Transplantation) — 华强北手表系统移植
