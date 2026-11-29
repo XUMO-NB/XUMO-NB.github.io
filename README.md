@@ -1,9 +1,9 @@
 # XUMO-NB.github.io
 
-程敏浩（XUMO）的个人主页源码。
+许莫（XUMO）的个人主页源码。
 
 - 站点：https://xumo-nb.github.io/
-- 作者：程敏浩 / XUMO
+- 作者：许莫 / XUMO
 - QQ 群：1082635912
 
 ## 说明
